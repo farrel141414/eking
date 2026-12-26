@@ -1,279 +1,537 @@
-<!DOCTYPE html><html lang="id">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>himlari mlc grup</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: #e5e7eb;
-      padding: 20px;
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    table {
-      width: 100%;
-      max-width: 800px;
-      margin: auto;
-      border-collapse: collapse;
-      background: #020617;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    th, td {
-      padding: 12px;
-      text-align: center;
-    }
-    th {
-      background: #1e293b;
-      font-size: 14px;
-      text-transform: uppercase;
-    }
-    tr:nth-child(even) {
-      background: #020617;
-    }
-    tr:nth-child(odd) {
-      background: #020617;
-    }
-    input {
-      width: 60px;
-      text-align: center;
-      background: #020617;
-      border: 1px solid #334155;
-      color: #e5e7eb;
-      border-radius: 6px;
-      padding: 4px;
-    }
-    .lolos {
-      background: #064e3b !important;
-      color: #6ee7b7;
-      font-weight: bold;
-    }
-    .gugur {
-      color: #94a3b8;
-    }
-    .matches{
-    max-width:800px;
-    margin:20px auto;
-    display:grid;
-    gap:12px;
-  }
-  .match{
-    display:grid;
-    grid-template-columns: 1.5fr 50px 40px 50px 1.5fr;
-    align-items:center;
-    background:#020617;
-    border-radius:12px;
-    padding:12px 16px;
-    border-left:6px solid #334155;
-  }
-  .match.win{border-color:#22c55e}
-  .match.lose{border-color:#ef4444}
-  .team{
-    text-align:left;
-    font-weight:600;
-    background:#020617;
-    border:1px solid #334155;
-    color:#e5e7eb;
-    border-radius:6px;
-    padding:6px 8px;
-  }
-  .score{
-    font-size:18px;
-    font-weight:bold;
-    text-align:center;
-    background:#020617;
-    border:1px solid #334155;
-    color:#e5e7eb;
-    border-radius:6px;
-    padding:6px 0;
-  }
-  .vs{
-    opacity:.6;
-    font-size:12px;
-    text-align:center;
-  }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasha Firmansyah</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Montserrat:ital,wght@0,700;1,700;1,800&family=Poppins:wght@400;700&family=Questrial&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:#0a1020;color:#fff;line-height:1.55}
+img{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section,article,header{scroll-margin-top:56px}
+.hero{position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-height:440px;width:100%;background:var(--bg) center/cover}
+.cover{height:calc(100svh - 52px);aspect-ratio:auto}
+footer.cover{height:100svh}
+.title{width:min(70%,1000px)}
+.bar{position:absolute;top:3%;left:4%;right:4%;display:flex;justify-content:space-between;padding:.45em 1.2em;border-radius:12px;background:#fff;color:#1f5fe0;font:700 clamp(13px,1.4vw,20px) Montserrat,sans-serif}
+.bar.cyan{color:#10b5d8}
+.bar.sky{color:#2a93e8}
+.bar.bottom{top:auto;bottom:4%}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:4px clamp(4px,5vw,80px);padding:8px;background:#0b2b66;font-family:Questrial,sans-serif}
+nav a{color:#fff;text-decoration:none;padding:5px 14px;border-radius:30px;font-size:clamp(12px,1.4vw,17px)}
+nav a.on{background:#fff;color:#1554c8}
+nav a.on[href="#identity"]{background:#14b8da;color:#fff}
+nav a.on[href="#poster"]{background:#1f5fe0;color:#fff}
+.page{min-height:56.25vw;padding:6vw 4vw;display:flex;flex-direction:column;justify-content:center;gap:4vw}
+.about{background:#fff;color:#111}
+.bar.solid{position:static;background:#2364e6;color:#fff}
+.spaced{letter-spacing:.4em}
+.intro{display:grid;grid-template-columns:2fr 3fr;gap:4vw;align-items:center;max-width:1200px;margin:auto;width:100%}
+.about h2{color:#0e5ee7;font:400 clamp(64px,10vw,150px)/1 Anton,sans-serif}
+.about em{font:italic 800 clamp(18px,2vw,30px) Montserrat,sans-serif}
+.date{font:italic 700 14px Montserrat;margin:8px 0}
+.cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.cols h3{font:400 clamp(15px,1.4vw,21px) "Archivo Black",sans-serif}
+.cols ul{padding-left:18px;font-size:13px;overflow-wrap:anywhere}
+.cols a{color:inherit}
+.art{border:0;background:none;padding:0;cursor:zoom-in;border-radius:14px;overflow:hidden;min-width:0;transition:transform .2s}
+.art:hover{transform:translateY(-4px)}
+.art img{width:100%}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+.wood{background:radial-gradient(ellipse at top,#ffb45a33,#000a 80%),url(assets/wood.webp) 0 0/140px}
+.index{display:grid;grid-template-columns:1fr 1fr;gap:3vw;max-width:1200px;margin:auto;width:100%}
+.card{aspect-ratio:2.1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;color:#111;text-decoration:none;font-size:clamp(11px,1.3vw,17px)}
+.card img{height:65%;object-fit:contain}
+.card:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 1.5vw)}
+.case{display:grid;grid-template-columns:1.8fr 1fr;gap:2.5vw;align-items:center;max-width:1300px;margin:auto}
+.square{aspect-ratio:1;background:#fff;border-radius:18px;display:grid;place-items:center;overflow:hidden}
+.square .art{width:100%}
+#ragawi .square .art{width:80%}
+.process{max-width:480px}
+.case p{text-align:center;font-size:clamp(14px,1.4vw,19px)}
+.blue{background:radial-gradient(ellipse at 50% 45%,#8fbcf0,#2867c9 60%,#062a7a)}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5vw;align-items:center;max-width:1300px;margin:auto;width:100%}
+.note{text-align:center;font-size:clamp(12px,1vw,15px)}
+.night{background:linear-gradient(#030a1ccc,#08204dcc),url(assets/bg-social.webp) center/cover}
+.feed{display:grid;grid-template-columns:repeat(6,1fr);gap:1vw;align-items:center}
+.mix{display:grid;grid-template-columns:1fr .95fr 1fr;gap:1.5vw;align-items:center;max-width:1300px;margin:auto}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:1vw;align-items:center}
+dialog{margin:auto;border:0;background:none;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:#000d}
+dialog img{max-width:92vw;max-height:88vh}
+dialog button{display:block;margin:0 0 8px auto;font-size:28px;background:none;border:0;color:#fff;cursor:pointer}
+@media(max-width:900px){.posters{grid-template-columns:1fr 1fr}
+.feed{grid-template-columns:repeat(3,1fr)}
+.mix,.case,.intro{grid-template-columns:1fr}
+.phone{max-width:360px;margin:auto}
+.square{width:min(100%,360px);margin:auto}
+.process{margin:auto}}
+@media(max-width:600px){.hero:not(.cover){aspect-ratio:4/5;min-height:0}
+.title{width:90%}
+.index{grid-template-columns:1fr}
+.card:last-child{width:100%}
+.note br{display:none}
+.page{padding:40px 16px;gap:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+.art{transition:none}}
+nav a{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff55;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+nav a:hover{background:#ffffff2e}
+nav a:active,.card:active,.art:active{transform:scale(.94)}
+.card{transition:transform .12s;touch-action:manipulation}
+@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav a{font-size:14px}
+section,article,header{scroll-margin-top:112px}
+header.cover{height:calc(100svh - 112px)}}
+.js article.page{display:none}
+.js article.page.open{display:flex;position:fixed;inset:0;z-index:20;overflow-y:auto;justify-content:flex-start;min-height:0;padding-top:16px}
+.case{flex-shrink:0;margin:auto}
+.back{align-self:flex-start;flex-shrink:0;min-height:44px;padding:0 20px;border:0;border-radius:30px;background:#14b8da;color:#fff;font:16px Questrial,sans-serif;cursor:pointer}
+.slider{position:relative;width:100%;min-width:0}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 4px;cursor:grab;scrollbar-width:thin}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track .art{flex:none;border-radius:8px;scroll-snap-align:center;margin:0}
+.track .art:first-child{margin-left:auto}
+.track .art:last-child{margin-right:auto}
+.track img{height:min(60vh,520px);width:auto;max-width:none;-webkit-user-drag:none}
+.track .art:hover{transform:translateY(-8px) scale(1.02)}
+.arrow{position:absolute;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fffd;color:#1554c8;font-size:28px;cursor:pointer}
+.prev{left:0}
+.next{right:0}
+@media(max-width:600px){.track img{height:auto;width:72vw}}
+img{height:auto}
+@media(max-width:600px){
+.hero,.hero:not(.cover){aspect-ratio:auto;min-height:0;height:70svh}
+header.cover{height:calc(100svh - 112px)}
+footer.cover{height:100svh}
+.title{width:92%}
+.bar{font-size:13px;padding:.6em 1em}
+.page{min-height:0}
+.about h2{font-size:22vw}
+.about em{display:block;font-size:22px}
+.cols{flex-direction:column}
+.track .art img{width:78vw;height:auto}
+.arrow{display:none}}
+.slider{padding:0 52px}
+.track{gap:16px;padding:14px 0;scroll-snap-type:x mandatory;align-items:center}
+.track .art,.track .art:first-child,.track .art:last-child{flex:0 0 calc((100% - 48px)/4);margin:0;scroll-snap-align:start}
+.track .art img{width:100%;height:auto}
+@media(max-width:900px){.track .art,.track .art:first-child,.track .art:last-child{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:600px){.slider{padding:0}
+.track .art,.track .art:first-child,.track .art:last-child{flex-basis:100%}
+.track .art img{width:100%}}
+.orbit{position:relative;width:min(100%,460px);aspect-ratio:1;margin:auto}
+.orbit .person{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;z-index:5}
+.orbit .tool{position:absolute;width:17%;height:auto;translate:-50% -50%;filter:drop-shadow(0 6px 8px #0003)}
+nav{z-index:10}
+.orbit{isolation:isolate;z-index:0}
+.progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#ffd84d;transform-origin:left;transform:scaleX(0)}
+.hero{overflow:hidden}
+.index{grid-template-columns:1fr 1fr}
+.card:last-child{grid-column:auto;justify-self:stretch;width:auto}
+#liceee .square .art{width:88%}
+.lead{position:absolute;left:50%;bottom:8%;translate:-50% 0;width:52%;text-align:center;color:#fff;font:500 clamp(12px,1.39vw,22px)/1.35 Poppins,sans-serif;text-shadow:0 1px 8px #0008}
+.slider.one .arrow{display:none}
+.slider.one .track{justify-content:center}
+.slider.one .track .art{flex:0 0 min(100%,360px)}
+@media(max-width:600px){.lead{width:88%;bottom:4%;font-size:13px}
+.index{grid-template-columns:1fr}
+.slider.one .track .art{flex-basis:100%}}
+.track{scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
 </style>
 </head>
-<body><h1>klasemen himlari grup</h1><table id="table">
-  <thead>
-    <tr>
-      <th>Tim</th>
-      <th>Win</th>
-      <th>Poin</th>
-      <th>Score</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>symfiony</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="poin">0</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="status">-</td>
-    </tr>
-    <tr>
-      <td>hillaryours</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="poin">0</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="status">-</td>
-    </tr>
-    <tr>
-      <td>liamelior</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="poin">0</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="status">-</td>
-    </tr>
-    <tr>
-      <td>leviosa</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="poin">0</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="status">-</td>
-    </tr>
-    <tr>
-      <td>yokinachia</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="poin">0</td>
-      <td><input type="number" value="0" oninput="updateTable()"></td>
-      <td class="status">-</td>
-    </tr>
-  </tbody>
-</table><!-- MATCH RESULTS --><h2 style="text-align:center;margin-top:40px">hasil match grup himlari</h2>
-<div class="matches" id="matches">  <!-- ROUND ROBIN (SEMUA SALING BERTEMU) -->  <div class="match">
-    <input class="team" value="symfiony">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="hillaryours">
-  </div>  <div class="match">
-    <input class="team" value="symfiony">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="liamelior">
-  </div>  <div class="match">
-    <input class="team" value="symfiony">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="leviosa">
-  </div>  <div class="match">
-    <input class="team" value="symfiony">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="yokinachia">
-  </div>  <div class="match">
-    <input class="team" value="hillaryours">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="liamelior">
-  </div>  <div class="match">
-    <input class="team" value="hillaryours">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="leviosa">
-  </div>  <div class="match">
-    <input class="team" value="hillaryours">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="yokinachia">
-  </div>  <div class="match">
-    <input class="team" value="liamelior">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="leviosa">
-  </div>  <div class="match">
-    <input class="team" value="liamelior">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="yokinachia">
-  </div>  <div class="match">
-    <input class="team" value="leviosa">
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <span class="vs">VS</span>
-    <input class="score" type="number" value="0" oninput="recalc()">
-    <input class="team" value="yokinachia">
-  </div></div><script>
-function recalc() {
-  const rows = Array.from(document.querySelectorAll('tbody tr'));
-  const teamData = {};
-
-  rows.forEach(row => {
-    const name = row.children[0].innerText;
-    teamData[name] = { win: 0, score: 0, row };
-  });
-
-  document.querySelectorAll('.match').forEach(match => {
-    const t1 = match.children[0].value;
-    const s1 = parseInt(match.children[1].value) || 0;
-    const s2 = parseInt(match.children[3].value) || 0;
-    const t2 = match.children[4].value;
-
-    if (!teamData[t1] || !teamData[t2]) return;
-
-    teamData[t1].score += s1 - s2;
-    teamData[t2].score += s2 - s1;
-
-    if (s1 > s2) teamData[t1].win += 1;
-    if (s2 > s1) teamData[t2].win += 1;
-  });
-
-  rows.forEach(row => {
-    const name = row.children[0].innerText;
-    row.children[1].querySelector('input').value = teamData[name].win;
-    row.children[3].querySelector('input').value = teamData[name].score;
-  });
-
-  updateTable();
+<body>
+<header class="hero cover" id="home" style="--bg:url(assets/bg-cover.webp)">
+<div class="bar "><span>Pasha Firmansyah</span><span>Annyeong!</span>
+</div>
+<h2 class="sr">Creative PORTFOLIO GRAPHIC DESIGNER
+</h2>
+<img class="title" src="assets/title-cover.webp" alt="">
+</header>
+<nav>
+<a href="#about">About Me
+</a>
+<a href="#identity">Visual Identity
+</a>
+<a href="#poster">Poster
+</a>
+<a href="#social">Social Media Design
+</a>
+</nav>
+<main>
+<section id="about" class="page about">
+<div class="bar solid spaced">ABOUT ME
+</div>
+<div class="intro">
+<div class="orbit">
+<img class="person" src="assets/person.webp" alt="Pasha Firmansyah">
+<img class="tool" src="assets/tool-canva.webp" alt="Canva">
+<img class="tool" src="assets/tool-capcut.webp" alt="CapCut">
+<img class="tool" src="assets/tool-ai.webp" alt="Illustrator">
+<img class="tool" src="assets/tool-ps.webp" alt="Photoshop">
+</div>
+<div>
+<h2>PASHA <em>Firmansyah</em>
+</h2>
+<p class="date">04 - 03 - 2007
+</p>
+<p><b>Annyeong!</b>, you can call me <b>Pasha</b>,<br>I'm a Visual Communication Design student who enjoys exploring graphic design, visual branding, and digital content. I've worked on different creative projects, from posters and social media designs to branding and event visuals.
+</p>
+</div>
+</div>
+<div class="cols">
+<div><h3>EXPERIENCE</h3>
+<ul>
+<li><b>Freelance</b> ( 2025 - Current)
+</li>
+</ul>
+</div>
+<div><h3>EDUCATION</h3>
+<ul>
+<li><b>Cakrawala University</b> ( 2026 - Current )
+</li>
+<li><b>SMA JAGAKARSA</b> ( 2022 - 2025 )
+</li>
+</ul>
+</div>
+<div><h3>CONTACTS</h3>
+<ul>
+<li>
+<a href="mailto:pashafirmansyah4307@gmail.com">pashafirmansyah4307@gmail.com
+</a>
+</li>
+<li>
+<a href="tel:+62895635920326">+62 895 6359 20326
+</a>
+</li>
+</ul>
+</div>
+<div><h3>ORGANIZATION EXPERIENCE</h3>
+<ul>
+<li>KATH.INC &amp; KATH ESPORT
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="identity">
+<header class="hero " id="vi" style="--bg:url(assets/bg-identity.webp)">
+<div class="bar cyan"><span>Visual Identity</span><span>2024.2025.2026</span>
+</div>
+<h2 class="sr">Visual IDENTITY
+</h2>
+<img class="title" src="assets/title-identity.webp" alt="">
+</header>
+<div class="page wood">
+<div class="index">
+<a class="card" href="#shaa" style="background:#ffffff;color:#111">
+<img src="assets/logo-shaa.webp" alt=""><span>SHAA.PRODUCTION Project</span>
+</a>
+<a class="card" href="#genmave" style="background:#dee5f2;color:#111">
+<img src="assets/logo-genmave.webp" alt=""><span>GenMave Project</span>
+</a>
+<a class="card" href="#ragawi" style="background:#f2dab5;color:#111">
+<img src="assets/logo-ragawi.webp" alt=""><span>RAGAWI Project</span>
+</a>
+<a class="card" href="#liceee" style="background:#0c132c;color:#fff">
+<img src="assets/logo-liceee.webp" alt=""><span>RAGAWI Project</span>
+</a>
+</div>
+</div>
+<article class="page wood" id="shaa">
+<div class="case">
+<button class="art board" aria-label="SHAA.PRODUCTION mood board">
+<img src="assets/shaa-board.webp" alt="SHAA.PRODUCTION mood board" loading="lazy">
+</button>
+<div class="square" style="background:#ffffff">
+<button class="art " aria-label="SHAA.PRODUCTION logo">
+<img src="assets/shaa-logo.webp" alt="SHAA.PRODUCTION logo" loading="lazy">
+</button>
+</div>
+<button class="art process" aria-label="SHAA.PRODUCTION process">
+<img src="assets/shaa-process.webp" alt="SHAA.PRODUCTION process" loading="lazy">
+</button>
+<p>In this project, I developed the complete visual identity for SHAA.PRODUCTION spanning the custom S H A A monogram, electric blue and yellow palette with Bebas Neue typography, Moodboard
+</p>
+</div>
+</article>
+<article class="page wood" id="genmave">
+<div class="case">
+<button class="art board" aria-label="GenMave mood board">
+<img src="assets/genmave-board.webp" alt="GenMave mood board" loading="lazy">
+</button>
+<div class="square" style="background:#dee5f2">
+<button class="art " aria-label="GenMave logo">
+<img src="assets/genmave-logo.webp" alt="GenMave logo" loading="lazy">
+</button>
+</div>
+<button class="art process" aria-label="GenMave process">
+<img src="assets/genmave-process.webp" alt="GenMave process" loading="lazy">
+</button>
+<p>In this project, I developed the complete visual identity for Gen Mave, a storytelling and mental wellness web platform from crafting the custom organic G + M wave monogram, establishing a calming blue palette and clean typography, creating mini brand guidelines, to applying the brand across web UI, apparel, lanyards, and counseling journals
+</p>
+</div>
+</article>
+<article class="page wood" id="ragawi">
+<div class="case">
+<button class="art board" aria-label="RAGAWI mood board">
+<img src="assets/ragawi-board.webp" alt="RAGAWI mood board" loading="lazy">
+</button>
+<div class="square" style="background:#f2dab5">
+<button class="art " aria-label="RAGAWI logo">
+<img src="assets/ragawi-logo.webp" alt="RAGAWI logo" loading="lazy">
+</button>
+</div>
+<button class="art process" aria-label="RAGAWI process">
+<img src="assets/ragawi-process.webp" alt="RAGAWI process" loading="lazy">
+</button>
+<p>For the RAGAWI project, I curated the mood board capturing modern Betawi cultural heritage through Ondel-Ondel visuals, batik tumpal, wood carving, and heavyweight fabric textures in a maroon, cream, and gold palette.
+</p>
+</div>
+</article>
+<article class="page wood" id="liceee">
+<div class="case">
+<button class="art board" aria-label="LICEEE mood board">
+<img src="assets/liceee-board.webp" alt="LICEEE mood board" loading="lazy">
+</button>
+<div class="square" style="background:#0c132c">
+<button class="art " aria-label="LICEEE logo">
+<img src="assets/liceee-logo.webp" alt="LICEEE logo" loading="lazy">
+</button>
+</div>
+<button class="art process" aria-label="LICEEE process">
+<img src="assets/liceee-process.webp" alt="LICEEE process" loading="lazy">
+</button>
+<p>For the LICEEE Design project, I designed a calm, flowing monogram and visual identity combining crescent like curves with fluid calligraphic strokes, a slate blue and soft off white color palette, mood board direction, and minimalist merchandise and packaging applications.
+</p>
+</div>
+</article>
+</section>
+<section id="poster">
+<header class="hero " id="dp" style="--bg:url(assets/bg-poster.webp)">
+<div class="bar sky"><span>Design Poster</span><span></span>
+</div>
+<h2 class="sr">Design POSTER
+</h2>
+<img class="title" src="assets/title-poster.webp" alt="">
+<p class="lead">This poster design archive features original works I created independently across personal projects and organizational roles, balancing hierarchy, typography, and visual storytelling
+</p>
+</header>
+<div class="page blue">
+<div class="slider">
+<button class="arrow prev" aria-label="Previous">‹
+</button>
+<div class="track">
+<button class="art" aria-label="Poster">
+<img src="assets/poster-a-01.webp" alt="Poster" width="843" height="1054" draggable="false">
+</button>
+<button class="art" aria-label="Poster">
+<img src="assets/poster-a-02.webp" alt="Poster" width="1080" height="1350" draggable="false">
+</button>
+<button class="art" aria-label="Poster">
+<img src="assets/poster-a-03.webp" alt="Poster" width="1080" height="1350" draggable="false">
+</button>
+<button class="art" aria-label="Poster">
+<img src="assets/poster-a-04.webp" alt="Poster" width="793" height="1122" draggable="false">
+</button>
+</div>
+<button class="arrow next" aria-label="Next">›
+</button>
+</div>
+<p class="note"><b>Poster Design:</b> Crafted in a 4:3 ratio for community events, matchdays, service product campaigns such as Tedu, <br>and seasonal greetings. Focused on bold display typography, strong focal points, and clear visual hierarchy.
+</p>
+</div>
+<div class="page blue">
+<div class="slider">
+<button class="arrow prev" aria-label="Previous">‹
+</button>
+<div class="track">
+<button class="art" aria-label="Poster">
+<img src="assets/poster-b-01.webp" alt="Poster" width="1080" height="1350" draggable="false">
+</button>
+<button class="art" aria-label="Poster">
+<img src="assets/poster-b-02.webp" alt="Poster" width="1018" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Poster">
+<img src="assets/poster-b-03.webp" alt="Poster" width="960" height="1280" draggable="false">
+</button>
+<button class="art" aria-label="Poster">
+<img src="assets/poster-b-04.webp" alt="Poster" width="1080" height="1440" draggable="false">
+</button>
+</div>
+<button class="arrow next" aria-label="Next">›
+</button>
+</div>
+<p class="note"><b>Poster Design:</b> Crafted in a 4:3 ratio for community events, matchdays, service product campaigns such as Tedu, <br>and seasonal greetings. Focused on bold display typography, strong focal points, and clear visual hierarchy.
+</p>
+</div>
+<div class="page blue">
+<div class="slider one">
+<div class="track">
+<button class="art" aria-label="Poster">
+<img src="assets/poster-c-01.webp" alt="Poster" width="585" height="780" draggable="false">
+</button>
+</div>
+</div>
+<p class="note"><b>Poster Design:</b> Crafted in a 4:3 ratio for community events, matchdays, service product campaigns such as Tedu, <br>and seasonal greetings. Focused on bold display typography, strong focal points, and clear visual hierarchy.
+</p>
+</div>
+</section>
+<section id="social">
+<header class="hero " id="sm" style="--bg:url(assets/bg-social.webp)">
+<div class="bar "><span>Social Media Design</span><span></span>
+</div>
+<h2 class="sr">Social MEDIA DESIGN
+</h2>
+<img class="title" src="assets/title-social.webp" alt="">
+<p class="lead">All social media designs showcased here are original works I created myself, combining personal projects with campaign and content deliverables produced for organizations.
+</p>
+</header>
+<div class="page night">
+<div class="slider">
+<button class="arrow prev" aria-label="Previous">‹
+</button>
+<div class="track">
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-01.webp" alt="Social Media Design" width="1079" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-02.webp" alt="Social Media Design" width="1079" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-03.webp" alt="Social Media Design" width="1079" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-04.webp" alt="Social Media Design" width="1086" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-05.webp" alt="Social Media Design" width="1086" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-06.webp" alt="Social Media Design" width="1086" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-07.webp" alt="Social Media Design" width="1176" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-08.webp" alt="Social Media Design" width="1176" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-09.webp" alt="Social Media Design" width="1176" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-10.webp" alt="Social Media Design" width="1080" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-11.webp" alt="Social Media Design" width="1080" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-a-12.webp" alt="Social Media Design" width="1053" height="1405" draggable="false">
+</button>
+</div>
+<button class="arrow next" aria-label="Next">›
+</button>
+</div>
+<p class="note"><b>Social Media :</b> Deliverables include Instagram feed graphics in a 4:3 aspect ratio and Instagram story visuals in a 16:9 format, crafted for promotional campaigns and publications across small businesses, communities, organizations, and institutions
+</p>
+</div>
+<div class="page night">
+<div class="slider">
+<button class="arrow prev" aria-label="Previous">‹
+</button>
+<div class="track">
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-01.webp" alt="Social Media Design" width="1080" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-02.webp" alt="Social Media Design" width="1072" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-03.webp" alt="Social Media Design" width="1024" height="1280" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-04.webp" alt="Social Media Design" width="972" height="1215" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-05.webp" alt="Social Media Design" width="1152" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-06.webp" alt="Social Media Design" width="1024" height="1280" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-07.webp" alt="Social Media Design" width="1018" height="1440" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-08.webp" alt="Social Media Design" width="972" height="1215" draggable="false">
+</button>
+<button class="art" aria-label="Social Media Design">
+<img src="assets/social-b-09.webp" alt="Social Media Design" width="972" height="1215" draggable="false">
+</button>
+</div>
+<button class="arrow next" aria-label="Next">›
+</button>
+</div>
+<p class="note"><b>Social Media :</b> Deliverables include Instagram feed graphics in a 4:3 aspect ratio and Instagram story visuals in a 16:9 format, crafted for promotional campaigns and publications across small businesses, communities, organizations, and institutions
+</p>
+</div>
+</section>
+</main>
+<footer class="hero cover" style="--bg:url(assets/bg-thanks.webp)">
+<h2 class="sr">Thank You GRAPHIC DESIGNER
+</h2>
+<img class="title" src="assets/title-thanks.webp" alt="">
+<div class="bar bottom"><span>Pasha Firmansyah</span><span></span>
+</div>
+</footer>
+<dialog aria-label="Preview">
+<button aria-label="Close">×
+</button>
+<img alt="">
+</dialog>
+<script>
+const d=document.querySelector('dialog'),big=d.querySelector('img');
+document.querySelectorAll('.art').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');big.src=i.src;big.alt=i.alt;d.showModal()});
+d.onclick=e=>{if(e.target!==big)d.close()};
+const links=[...document.querySelectorAll('nav a')];
+function spy(){let c;links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight/2)c=a});links.forEach(a=>a.classList.toggle('on',a===c))}
+addEventListener('scroll',spy,{passive:true});spy();
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
+const cases=[...document.querySelectorAll('article.page')];
+document.documentElement.classList.add('js');
+cases.forEach(c=>{const b=document.createElement('button');b.className='back';b.textContent='← Visual Identity';b.onclick=()=>{location.hash='identity-list'};c.prepend(b)});
+document.querySelector('.index').parentElement.id='identity-list';
+function route(){const id=location.hash.slice(1);cases.forEach(c=>{const on=c.id===id;c.classList.toggle('open',on);if(on)c.scrollTop=0});document.body.style.overflow=cases.some(c=>c.id===id)?'hidden':'';if(id==='identity-list')document.getElementById(id).scrollIntoView({behavior:'instant'})}
+addEventListener('hashchange',route);route();
+document.querySelectorAll('.card').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.getAttribute('href')}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog').open&&document.querySelector('article.open'))location.hash='identity-list'});
+document.querySelectorAll('.slider').forEach(s=>{const t=s.querySelector('.track');let x=null,start=0,moved=false;
+s.querySelector('.prev')&&(s.querySelector('.prev').onclick=()=>t.scrollBy({left:-t.clientWidth+16,behavior:'smooth'}));
+s.querySelector('.next')&&(s.querySelector('.next').onclick=()=>t.scrollBy({left:t.clientWidth+16,behavior:'smooth'}));
+t.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType!=='mouse'||e.button)return;x=e.clientX;start=t.scrollLeft});
+addEventListener('pointermove',e=>{if(x===null)return;
+const d=e.clientX-x;if(Math.abs(d)>5){moved=true;t.classList.add('drag')}t.scrollLeft=start-d});
+addEventListener('pointerup',()=>{x=null;t.classList.remove('drag')});
+t.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)});
+const tools=[...document.querySelectorAll('.tool')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function orbit(time){tools.forEach((el,i)=>{const a=(still?.6:time/1600)+i*Math.PI/2,depth=Math.sin(a);
+el.style.left=50+40*Math.cos(a)+'%';el.style.top=60+15*depth+'%';el.style.scale=.85+.2*depth;el.style.zIndex=depth>0?8:2});
+if(!still)requestAnimationFrame(orbit)}
+orbit(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.style.opacity='';
+e.target.animate([{opacity:0,translate:'0 50px'},{opacity:1,translate:'0 0'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})}),{threshold:.1});
+document.querySelectorAll('.about>.bar,.intro>div:last-child,.cols>div,.card,.slider,.note').forEach(el=>{el.style.opacity=0;io.observe(el)});
+document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(e.pointerType!=='mouse')return;
+const r=c.getBoundingClientRect();
+c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg) scale(1.03)`};c.onpointerleave=()=>c.style.transform=''});
 }
-
-recalc();
-</script><script>
-function updateTable() {
-  const rows = Array.from(document.querySelectorAll('tbody tr'));
-
-  rows.forEach(row => {
-    const win = parseInt(row.children[1].querySelector('input').value) || 0;
-    row.querySelector('.poin').innerText = win;
-    row.classList.remove('lolos', 'gugur');
-  });
-
-  rows.sort((a, b) => {
-    const winA = parseInt(a.children[1].querySelector('input').value) || 0;
-    const winB = parseInt(b.children[1].querySelector('input').value) || 0;
-
-    const scoreA = parseInt(a.children[3].querySelector('input').value) || 0;
-    const scoreB = parseInt(b.children[3].querySelector('input').value) || 0;
-
-    return winB - winA || scoreB - scoreA;
-  });
-
-  const tbody = document.querySelector('tbody');
-  rows.forEach((row, i) => {
-    if (i < 2) {
-      row.classList.add('lolos');
-      row.querySelector('.status').innerText = 'LOLOS';
-    } else {
-      row.classList.add('gugur');
-      row.querySelector('.status').innerText = 'GUGUR';
-    }
-    tbody.appendChild(row);
-  });
-}
-
-updateTable();
-</script></body>
+const prog=document.createElement('i');prog.className='progress';document.querySelector('nav').append(prog);
+function onScroll(){prog.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.hero .title').forEach(t=>{const r=t.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)t.style.translate=`0 ${-r.top*.18}px`})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
 </html>
